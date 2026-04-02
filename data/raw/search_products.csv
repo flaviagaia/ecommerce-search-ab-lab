@@ -1,0 +1,9 @@
+sku,title,description,category,price,popularity_score,margin_score,inventory_score
+SKU-1001,Sony Noise Cancelling Headphones,Wireless over-ear headphones with active noise cancellation.,audio,349.0,0.95,0.86,0.84
+SKU-1002,Bose Quiet Wireless Headphones,Premium bluetooth headphones with immersive sound.,audio,329.0,0.81,0.67,0.68
+SKU-1003,Logitech MX Keys Keyboard,Wireless keyboard for office productivity and multi-device pairing.,computer_accessories,119.0,0.88,0.69,0.84
+SKU-1004,Razer Gaming Mechanical Keyboard,RGB mechanical keyboard with tactile switches for gaming.,computer_accessories,169.0,0.84,0.71,0.79
+SKU-1005,Apple Watch SE,Smartwatch with fitness tracking and notifications.,wearables,249.0,0.95,0.83,0.67
+SKU-1006,Garmin Forerunner 255,Running watch with GPS and advanced workout metrics.,wearables,299.0,0.86,0.7,0.81
+SKU-1007,Dyson Cordless Vacuum,Cordless vacuum cleaner with strong suction.,home_appliances,399.0,0.83,0.82,0.59
+SKU-1008,Shark Cordless Vacuum,Cordless vacuum with auto-empty docking station.,home_appliances,379.0,0.81,0.67,0.75

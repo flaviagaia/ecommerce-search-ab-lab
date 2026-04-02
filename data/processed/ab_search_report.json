@@ -1,0 +1,19 @@
+{
+  "dataset_source": "ecommerce_search_ab_sample",
+  "product_count": 8,
+  "query_count": 4,
+  "variant_a": {
+    "hit_rate_at_1": 0.75,
+    "mrr": 0.875
+  },
+  "variant_b": {
+    "hit_rate_at_1": 1.0,
+    "mrr": 1.0
+  },
+  "best_variant": "B",
+  "improvement_hit_rate": 0.25,
+  "variant_a_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/variant_a_results.csv",
+  "variant_b_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/variant_b_results.csv",
+  "report_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/ab_search_report.json",
+  "experiment_config_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/experiments/ab_test_config.json"
+}

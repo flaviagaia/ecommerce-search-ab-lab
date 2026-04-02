@@ -1,0 +1,19 @@
+{
+  "experiment_name": "ecommerce_search_ranking_ab_lab",
+  "variants": [
+    {
+      "id": "A",
+      "name": "lexical_baseline",
+      "description": "TF-IDF lexical ranking only."
+    },
+    {
+      "id": "B",
+      "name": "lexical_plus_business",
+      "description": "Lexical ranking plus popularity, margin, and inventory signals."
+    }
+  ],
+  "metrics": [
+    "hit_rate_at_1",
+    "mrr"
+  ]
+}

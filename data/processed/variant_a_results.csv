@@ -1,0 +1,5 @@
+query_id,query_text,expected_sku,top_sku,mrr
+Q-1001,wireless headphones,SKU-1001,SKU-1002,0.5
+Q-1002,office keyboard,SKU-1003,SKU-1003,1.0
+Q-1003,running watch,SKU-1006,SKU-1006,1.0
+Q-1004,cordless vacuum,SKU-1007,SKU-1007,1.0
