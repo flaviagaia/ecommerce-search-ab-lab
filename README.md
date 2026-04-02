@@ -2,49 +2,47 @@
 
 ## Português
 
-`ecommerce-search-ab-lab` é um laboratório de experimentação A/B para busca em e-commerce. O projeto mostra como comparar, de forma controlada, duas variantes de ranking antes de qualquer mudança ser promovida para produção.
+`ecommerce-search-ab-lab` é um laboratório de experimentação A/B para busca em e-commerce. O projeto demonstra como comparar duas variantes de ranking de forma controlada antes de promover qualquer mudança para produção.
 
 ### Storytelling técnico
 
-Em busca de e-commerce, uma mudança de ranking quase nunca deve ser publicada apenas porque “parece melhor”. O que times de produto precisam saber é:
+Em busca de e-commerce, mudar o ranking não é só trocar uma fórmula. Para um time de produto, a pergunta central quase sempre é:
 
-- a nova variante melhora o topo do ranking?
-- a melhora é consistente?
-- o ganho vem de relevância ou só de um ajuste arbitrário?
+- a nova estratégia realmente melhora a busca?
 
-Por isso, evoluções em search normalmente passam por uma estrutura experimental:
+Na prática, isso exige um desenho experimental. Não basta acreditar que uma mistura entre relevância textual e sinal comercial “parece melhor”. É preciso estruturar:
 
 - uma variante baseline;
 - uma variante candidata;
 - métricas comparáveis;
-- leitura do impacto antes do rollout.
+- leitura clara dos resultados.
 
-Este projeto reproduz exatamente esse raciocínio em um benchmark pequeno e auditável.
+Esse projeto foi feito exatamente para mostrar esse raciocínio. Ele simula o processo de um time que quer sair de um ranking puramente lexical e testar uma versão que incorpora sinais de negócio, medindo o efeito antes do rollout.
 
 ### O que o projeto faz
 
 O pipeline:
 
 1. gera um catálogo sintético de produtos;
-2. gera queries de benchmark com SKU esperado;
-3. define a configuração do experimento A/B;
-4. executa a variante A com ranking lexical puro;
+2. gera queries com SKU esperado;
+3. define um experimento com duas variantes;
+4. executa a variante A como baseline lexical;
 5. executa a variante B com sinais comerciais adicionais;
-6. calcula `Hit Rate@1` e `MRR`;
-7. escolhe a melhor variante com base nas métricas.
+6. mede `Hit Rate@1` e `MRR`;
+7. aponta a melhor variante com base no benchmark.
 
 ### Arquitetura do repositório
 
 - [src/sample_data.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/src/sample_data.py)  
   Gera o catálogo, os casos de busca e a configuração do experimento.
 - [src/modeling.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/src/modeling.py)  
-  Implementa as variantes A e B, além da avaliação comparativa.
+  Implementa as variantes A e B, o cálculo de scores e a avaliação comparativa.
 - [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/main.py)  
-  Executa o benchmark ponta a ponta.
+  Executa o laboratório ponta a ponta.
 - [tests/test_project.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/tests/test_project.py)  
-  Garante o contrato mínimo do laboratório.
+  Garante o contrato mínimo do projeto.
 - [ab_test_config.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/experiments/ab_test_config.json)  
-  Descreve as variantes e métricas do experimento.
+  Registra a definição do experimento A/B.
 
 ### Pipeline conceitual
 
@@ -77,6 +75,21 @@ Cada produto contém:
 - `margin_score`
 - `inventory_score`
 
+### O que cada campo representa
+
+- `title` e `description`
+  representam o texto usado no matching lexical.
+- `category`
+  representa a vertical do produto.
+- `price`
+  não entra diretamente no score atual, mas existe como contexto comercial e para evoluções futuras.
+- `popularity_score`
+  simula um sinal de tração histórica.
+- `margin_score`
+  simula um sinal comercial de rentabilidade.
+- `inventory_score`
+  simula viabilidade operacional do item.
+
 ### Estrutura das queries
 
 Cada caso de busca contém:
@@ -85,9 +98,9 @@ Cada caso de busca contém:
 - `query_text`
 - `expected_sku`
 
-O papel desse dataset é permitir um benchmark claro: para cada query, existe um SKU esperado como referência de relevância.
+O papel desse conjunto é simples: para cada query, existe um SKU esperado como referência de relevância.
 
-## Configuração do experimento
+## Configuração do experimento A/B
 
 Arquivo:
 
@@ -95,7 +108,7 @@ Arquivo:
 
 ### Variante A: `lexical_baseline`
 
-A variante A representa o baseline.
+Essa é a versão de controle do experimento.
 
 Ela usa:
 
@@ -104,23 +117,30 @@ Ela usa:
 
 Sem sinais comerciais adicionais.
 
-Objetivo:
+Papel:
 
-- servir como ponto de comparação;
-- representar um ranking orientado apenas por matching textual.
+- servir como baseline;
+- representar uma busca orientada apenas por similaridade textual.
 
 ### Variante B: `lexical_plus_business`
 
-A variante B mantém o matching lexical, mas incorpora sinais de negócio:
+Essa é a versão candidata.
+
+Ela usa:
+
+- o mesmo matching lexical da variante A;
+- mais sinais comerciais normalizados.
+
+Sinais adicionais:
 
 - `popularity_score`
 - `margin_score`
 - `inventory_score`
 
-Objetivo:
+Papel:
 
-- simular uma versão mais próxima do que um time de produto poderia testar em um experimento real;
-- verificar se a mistura entre texto e sinal comercial melhora a qualidade do topo do ranking.
+- simular uma versão mais próxima do que um time de produto testaria em busca de melhor performance;
+- verificar se a mistura entre texto e sinal comercial melhora o topo do ranking.
 
 ## Técnicas utilizadas
 
@@ -128,20 +148,20 @@ Objetivo:
 
 O projeto usa `TfidfVectorizer(ngram_range=(1, 2))`.
 
-Papel:
+Função:
 
-- transformar o catálogo em representação vetorial textual;
+- transformar texto em representação vetorial;
 - capturar termos e pequenas expressões;
-- servir como base do ranking lexical.
+- produzir a base do ranking lexical.
 
 ### 2. Cosine similarity
 
 Depois da vetorização, o pipeline usa similaridade por cosseno entre query e catálogo.
 
-Papel:
+Função:
 
 - medir proximidade textual;
-- produzir o score base da variante A.
+- gerar o score principal da variante A.
 
 ### 3. Normalização de sinais
 
@@ -151,30 +171,35 @@ Os sinais comerciais vivem em escalas diferentes. Por isso, o pipeline normaliza
 - `margin_score`
 - `inventory_score`
 
-Isso evita que um canal domine o ranking apenas por escala numérica.
+Sem isso, um único canal poderia dominar o ranking por escala, não por valor real de relevância.
 
 ### 4. Fusão de sinais
 
-Na variante B, o score final é construído como:
+Na variante B, o score final é:
 
-- `0.60 * lexical_component`
-- `0.20 * popularity_component`
-- `0.10 * margin_component`
-- `0.10 * inventory_component`
+```text
+0.60 * lexical_component
++ 0.20 * popularity_component
++ 0.10 * margin_component
++ 0.10 * inventory_component
+```
 
-Ou seja, a variante B continua ancorada em relevância textual, mas passa a considerar sinais úteis para a experiência comercial.
+Isso significa que:
+
+- a relevância textual continua sendo dominante;
+- mas o ranking passa a incorporar contexto de negócio.
 
 ## Estratégia de modelagem
 
 O pipeline executa:
 
-1. leitura do catálogo e dos casos de busca;
+1. leitura do catálogo e das queries;
 2. vetorização textual com `TF-IDF`;
 3. cálculo do ranking da variante A;
-4. cálculo dos sinais de negócio normalizados;
+4. cálculo e normalização dos sinais comerciais;
 5. cálculo do ranking da variante B;
 6. medição de `Hit Rate@1` e `MRR`;
-7. seleção da melhor variante.
+7. escolha da melhor variante.
 
 ## Métricas
 
@@ -189,13 +214,15 @@ Pergunta:
 
 - o SKU esperado ficou em primeiro lugar?
 
+Essa métrica é importante porque o topo do ranking concentra grande parte da atenção do usuário.
+
 ### `MRR`
 
 Pergunta:
 
 - em média, quão cedo o item correto aparece no ranking?
 
-Isso é importante porque duas variantes podem empatar no topo em parte dos casos, mas ainda assim diferirem na qualidade geral da ordenação.
+Ela complementa o `Hit Rate@1`, porque duas variantes podem acertar o topo em parte das queries, mas ainda diferirem na qualidade geral da ordenação.
 
 ## Resultados atuais
 
@@ -211,17 +238,17 @@ Isso é importante porque duas variantes podem empatar no topo em parte dos caso
 
 ### Interpretação dos resultados
 
-O experimento mostra ganho real da variante B sobre o baseline:
+O laboratório mostra ganho real da variante B:
 
-- o baseline lexical acerta `75%` das queries no topo;
-- a variante com sinais comerciais sobe para `100%`;
+- a variante A acerta `75%` das queries no topo;
+- a variante B sobe para `100%`;
 - o ganho líquido em `Hit Rate@1` é `0.25`.
 
-Isso mostra bem o valor do laboratório:
+Isso mostra de forma bem clara o valor do experimento:
 
-- nem sempre o ranking textual puro é suficiente;
+- o ranking textual puro nem sempre é suficiente;
 - sinais comerciais podem melhorar a experiência;
-- e esse ganho pode ser medido de forma explícita antes de qualquer rollout.
+- o efeito da mudança pode ser medido de forma controlada antes de qualquer rollout.
 
 ## Artefatos gerados
 
@@ -234,35 +261,44 @@ Isso mostra bem o valor do laboratório:
 
 `variant_a_results.csv`:
 
-- mostra o vencedor do ranking baseline por query.
+- mostra o topo do ranking baseline por query.
 
 `variant_b_results.csv`:
 
-- mostra o vencedor da variante enriquecida por sinais de negócio.
+- mostra o topo do ranking da variante candidata por query.
 
 `ab_search_report.json`:
 
-- consolida métricas e a decisão de melhor variante.
+- consolida as métricas;
+- registra a melhor variante;
+- registra o ganho do experimento.
 
 ## Limitações atuais
 
 - o experimento é offline;
-- o catálogo ainda é pequeno e sintético;
-- não há logs de clique reais;
-- o laboratório não simula latência, tráfego ou segmentação.
+- o catálogo é pequeno e sintético;
+- não há logs reais de clique;
+- não há segmentação por dispositivo, merchant ou usuário.
 
 ## Próximos passos naturais
 
-- adicionar mais queries e julgamentos;
-- testar mais variantes;
-- usar logs reais de cliques;
-- introduzir segmentação por categoria ou device;
+- ampliar o conjunto de queries;
+- incluir mais variantes;
+- usar logs reais de clique;
+- testar segmentação por categoria ou device;
 - medir `NDCG` e `Precision@k`;
-- acoplar o experimento a um backend de busca real.
+- conectar o laboratório a um backend real de busca.
 
 ## English
 
-`ecommerce-search-ab-lab` is an A/B experimentation lab for ecommerce search. It demonstrates how to compare a lexical baseline against a candidate ranking enriched with business signals before promoting changes to production.
+`ecommerce-search-ab-lab` is an A/B experimentation lab for ecommerce search. It shows how to compare a lexical baseline against a candidate ranking enriched with business signals before promoting changes to production.
+
+### What It Demonstrates
+
+- control vs candidate ranking variants;
+- explicit relevance metrics;
+- offline evaluation before rollout;
+- measurable gain from the candidate strategy.
 
 ### Current Results
 
