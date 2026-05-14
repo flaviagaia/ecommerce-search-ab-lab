@@ -4,20 +4,6 @@
 
 `ecommerce-search-ab-lab` é um laboratório de experimentação A/B para busca em e-commerce. O projeto demonstra como comparar duas variantes de ranking de forma controlada antes de promover qualquer mudança para produção.
 
-### Storytelling técnico
-
-Em busca de e-commerce, mudar o ranking não é só trocar uma fórmula. Para um time de produto, a pergunta central quase sempre é:
-
-- a nova estratégia realmente melhora a busca?
-
-Na prática, isso exige um desenho experimental. Não basta acreditar que uma mistura entre relevância textual e sinal comercial “parece melhor”. É preciso estruturar:
-
-- uma variante baseline;
-- uma variante candidata;
-- métricas comparáveis;
-- leitura clara dos resultados.
-
-Esse projeto foi feito exatamente para mostrar esse raciocínio. Ele simula o processo de um time que quer sair de um ranking puramente lexical e testar uma versão que incorpora sinais de negócio, medindo o efeito antes do rollout.
 
 ### O que o projeto faz
 
@@ -33,15 +19,15 @@ O pipeline:
 
 ### Arquitetura do repositório
 
-- [src/sample_data.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/src/sample_data.py)  
+- [src/sample_data.py](src/sample_data.py)  
   Gera o catálogo, os casos de busca e a configuração do experimento.
-- [src/modeling.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/src/modeling.py)  
+- [src/modeling.py](src/modeling.py)  
   Implementa as variantes A e B, o cálculo de scores e a avaliação comparativa.
-- [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/main.py)  
+- [main.py](main.py)  
   Executa o laboratório ponta a ponta.
-- [tests/test_project.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/tests/test_project.py)  
+- [tests/test_project.py](tests/test_project.py)  
   Garante o contrato mínimo do projeto.
-- [ab_test_config.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/experiments/ab_test_config.json)  
+- [ab_test_config.json](experiments/ab_test_config.json)  
   Registra a definição do experimento A/B.
 
 ### Pipeline conceitual
@@ -59,8 +45,8 @@ flowchart LR
 
 Arquivos:
 
-- [search_products.csv](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/raw/search_products.csv)
-- [search_cases.csv](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/raw/search_cases.csv)
+- [search_products.csv](data/raw/search_products.csv)
+- [search_cases.csv](data/raw/search_cases.csv)
 
 ### Estrutura do catálogo
 
@@ -104,7 +90,7 @@ O papel desse conjunto é simples: para cada query, existe um SKU esperado como 
 
 Arquivo:
 
-- [ab_test_config.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/experiments/ab_test_config.json)
+- [ab_test_config.json](experiments/ab_test_config.json)
 
 ### Variante A: `lexical_baseline`
 
@@ -252,10 +238,10 @@ Isso mostra de forma bem clara o valor do experimento:
 
 ## Artefatos gerados
 
-- [variant_a_results.csv](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/variant_a_results.csv)
-- [variant_b_results.csv](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/variant_b_results.csv)
-- [ab_search_report.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/ab_search_report.json)
-- [ab_test_config.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/experiments/ab_test_config.json)
+- [variant_a_results.csv](data/processed/variant_a_results.csv)
+- [variant_b_results.csv](data/processed/variant_b_results.csv)
+- [ab_search_report.json](data/processed/ab_search_report.json)
+- [ab_test_config.json](experiments/ab_test_config.json)
 
 ### Como ler os artefatos
 

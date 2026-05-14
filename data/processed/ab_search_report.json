@@ -12,8 +12,8 @@
   },
   "best_variant": "B",
   "improvement_hit_rate": 0.25,
-  "variant_a_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/variant_a_results.csv",
-  "variant_b_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/variant_b_results.csv",
-  "report_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/data/processed/ab_search_report.json",
-  "experiment_config_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/ecommerce-search-ab-lab/experiments/ab_test_config.json"
+  "variant_a_artifact": "data/processed/variant_a_results.csv",
+  "variant_b_artifact": "data/processed/variant_b_results.csv",
+  "report_artifact": "data/processed/ab_search_report.json",
+  "experiment_config_artifact": "experiments/ab_test_config.json"
 }
